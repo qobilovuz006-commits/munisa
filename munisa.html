@@ -27,7 +27,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <script>
 (function(){
 var NAME="Munisa";
-try{var h=decodeURIComponent(location.hash.slice(1)).replace(/[^\p{L}\- ]/gu,"").slice(0,14);if(h)NAME=h;}catch(e){}
+try{var rh=location.hash.slice(1);if(rh&&!/[=&]/.test(rh)&&rh.indexOf("tgWebApp")!==0){var h=decodeURIComponent(rh).replace(/[^\p{L}\- ]/gu,"").slice(0,14);if(h)NAME=h;}}catch(e){}
 document.title=NAME+" uchun";
 var cv=document.getElementById("c"),ctx=cv.getContext("2d");
 var hint=document.getElementById("hint"),again=document.getElementById("again");
